@@ -1,0 +1,22 @@
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: python-openshift-prototype
+  labels:
+    app: python-openshift-prototype
+spec:
+  source:
+    type: Git
+    git:
+      uri: https://github.com/your-org/python-openshift.git # Replace with your git repository URL
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: Dockerfile
+  output:
+    to:
+      kind: ImageStreamTag
+      name: python-openshift-prototype:latest
+  triggers:
+    - type: ConfigChange
+    - type: ImageChange

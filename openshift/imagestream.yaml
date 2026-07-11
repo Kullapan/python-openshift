@@ -1,0 +1,9 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: python-openshift-prototype
+  labels:
+    app: python-openshift-prototype
+spec:
+  lookupPolicy:
+    local: true # Allows Pod specs in this project to resolve the ImageStream tag locally

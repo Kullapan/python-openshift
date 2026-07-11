@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-openshift-prototype
+  labels:
+    app: python-openshift-prototype
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: python-openshift-prototype
+  template:
+    metadata:
+      labels:
+        app: python-openshift-prototype
+    spec:
+      containers:
+      - name: python-openshift-app
+        image: python-openshift-prototype:latest # Automatically resolves to the local ImageStream tag
+        imagePullPolicy: Always
+        envFrom:
+        - configMapRef:
+            name: enterprise-config
+        - secretRef:
+            name: enterprise-secrets
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault

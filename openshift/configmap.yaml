@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: enterprise-config
+  labels:
+    app: python-openshift-prototype
+data:
+  # REST API Client configuration
+  API_BASE_URL: "https://httpbin.org"
+  API_TIMEOUT_SECONDS: "10.0"
+
+  # AWS S3 VPC Endpoint configuration
+  AWS_S3_ENDPOINT_URL: "https://vpce-0ab12cd3ef45gh-ij6klmn.s3.us-east-1.vpce.amazonaws.com"
+  AWS_S3_BUCKET: "prod-enterprise-s3-bucket"
+  AWS_DEFAULT_REGION: "us-east-1"
+
+  # Apache Kafka configuration
+  KAFKA_BOOTSTRAP_SERVERS: "kafka-cluster-kafka-bootstrap.kafka-namespace:9092"
+  KAFKA_TOPIC: "enterprise-events"
+  KAFKA_CONSUMER_GROUP_ID: "openshift-prototype-group"
+  KAFKA_SECURITY_PROTOCOL: "SASL_SSL"
+  KAFKA_SASL_MECHANISM: "PLAIN"
+  KAFKA_SASL_USERNAME: "prod-service-user"
+
+  # PostgreSQL connection configuration
+  DB_HOST: "postgresql-service.prod-db.svc.cluster.local"
+  DB_PORT: "5432"
+  DB_NAME: "enterprise_db"
+  DB_POOL_SIZE: "10"
+  DB_MAX_OVERFLOW: "20"

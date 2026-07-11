@@ -1,0 +1,15 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: python-openshift-prototype
+  labels:
+    app: python-openshift-prototype
+spec:
+  to:
+    kind: Service
+    name: python-openshift-prototype
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
